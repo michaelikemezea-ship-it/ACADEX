@@ -29,7 +29,7 @@ import Registration from "./pages/Registration";
 import AdminLogin from "./pages/AdminLogin";
 import About from "./pages/About";
 
-const API_URL = "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 // Responsive Navbar
 function Navbar({ isStudentLoggedIn, isAdminLoggedIn, onStudentLogout }) {
