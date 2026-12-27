@@ -16,7 +16,6 @@ const allowedOrigins = [process.env.FRONTEND_URL].filter(Boolean);
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests without an Origin header.
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
@@ -53,7 +52,12 @@ app.use("/api/admin", adminRoutes);
 // Protected course materials routes
 app.use("/api/courses", courseRoutes);
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`ACADEX server running on port ${PORT}`);
-});
+// Export app for Vercel
+module.exports = app;
+
+// Start server locally only
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`ACADEX server running on port ${PORT}`);
+  });
+}
