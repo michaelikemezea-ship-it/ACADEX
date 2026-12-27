@@ -1,5 +1,10 @@
 const supabase = require("../config/supabase");
-const { validate: isUUID } = require("uuid");
+
+// Validate UUID without requiring the uuid package
+const isUUID = (id) =>
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+    id,
+  );
 
 // Get all registered students
 const getAllStudents = async (req, res) => {
@@ -17,7 +22,6 @@ const getAllStudents = async (req, res) => {
     });
   } catch (error) {
     console.error("Get students error:", error.message);
-
     return res.status(500).json({
       message: "Could not retrieve students.",
     });
@@ -41,9 +45,8 @@ const getPendingStudents = async (req, res) => {
     });
   } catch (error) {
     console.error("Get pending students error:", error.message);
-
     return res.status(500).json({
-      message: "Could not retrieve pending students.",
+      message: "Could not retrieve students.",
     });
   }
 };
@@ -89,7 +92,6 @@ const approveStudent = async (req, res) => {
     });
   } catch (error) {
     console.error("Approve student error:", error.message);
-
     return res.status(500).json({
       message: "Could not approve student.",
     });
@@ -125,7 +127,6 @@ const rejectStudent = async (req, res) => {
     });
   } catch (error) {
     console.error("Reject student error:", error.message);
-
     return res.status(500).json({
       message: "Could not reject student.",
     });
