@@ -1,0 +1,59 @@
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+
+const authRoutes = require("./routes/AuthRoutes");
+const adminRoutes = require("./routes/AdminRoutes");
+const courseRoutes = require("./routes/CourseRoutes");
+const requireApprovedStudent = require("./middleware/StudentAuth");
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+// CORS security
+const allowedOrigins = [process.env.FRONTEND_URL].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header.
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
+// Limit incoming JSON request size
+app.use(express.json({ limit: "10kb" }));
+
+// Backend home route
+app.get("/", (req, res) => {
+  res.send("ACADEX Backend is running!");
+});
+
+// Protected student test route
+app.get("/api/student/test-access", requireApprovedStudent, (req, res) => {
+  res.json({
+    message: "Access granted! Your student account is approved.",
+    student: req.student,
+  });
+});
+
+// Student authentication routes
+app.use("/api/auth", authRoutes);
+
+// Protected administrator routes
+app.use("/api/admin", adminRoutes);
+
+// Protected course materials routes
+app.use("/api/courses", courseRoutes);
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`ACADEX server running on port ${PORT}`);
+});
