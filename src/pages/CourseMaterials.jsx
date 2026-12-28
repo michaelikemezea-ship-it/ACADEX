@@ -1,3 +1,4 @@
+import API_URL from "../config/Api";
 import { useEffect, useState } from "react";
 import {
   BookOpen,
@@ -37,8 +38,8 @@ function CourseMaterials() {
       }
 
       const endpoint = isAdmin
-        ? "http://localhost:5000/api/courses/admin"
-        : "http://localhost:5000/api/courses";
+        ? `${API_URL}/api/courses/admin`
+        : `${API_URL}/api/courses`;
 
       try {
         const response = await fetch(endpoint, {
@@ -121,8 +122,8 @@ function CourseMaterials() {
 
     try {
       const endpoint = isAdmin
-        ? `http://localhost:5000/api/courses/admin/${course.id}/link`
-        : `http://localhost:5000/api/courses/${course.id}/link`;
+        ? `${API_URL}/api/courses/admin/${course.id}/link`
+        : `${API_URL}/api/courses/${course.id}/link`;
 
       const response = await fetch(endpoint, {
         headers: {

@@ -1,3 +1,4 @@
+import API_URL from "../config/Api";
 import { useState } from "react";
 import { ArrowLeft, Mail, LockKeyhole } from "lucide-react";
 
@@ -14,16 +15,13 @@ export default function ForgotPassword() {
     setError("");
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ email }),
+      const response = await fetch(`${API_URL}/api/auth/forgot-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({ email }),
+      });
 
       const data = await response.json();
 

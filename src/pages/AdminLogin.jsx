@@ -1,3 +1,4 @@
+import API_URL from "../config/Api";
 import { useState } from "react";
 import { BookOpen, Lock, Mail, Eye, EyeOff, ShieldCheck } from "lucide-react";
 
@@ -15,7 +16,7 @@ function AdminLogin() {
     setErrorMessage("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

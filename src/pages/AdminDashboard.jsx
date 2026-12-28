@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import API_URL from "../config/Api";
 import {
   LayoutDashboard,
   Users,
@@ -50,7 +51,7 @@ function AdminDashboard() {
     try {
       setLoadingStudents(true);
 
-      const response = await fetch("http://localhost:5000/api/admin/students", {
+      const response = await fetch(`${API_URL}/api/admin/students`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -92,7 +93,7 @@ function AdminDashboard() {
     try {
       setLoadingMaterials(true);
 
-      const response = await fetch("http://localhost:5000/api/courses/admin", {
+      const response = await fetch(`${API_URL}/api/courses/admin`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -139,7 +140,7 @@ function AdminDashboard() {
       setSuccessMessage("");
 
       const response = await fetch(
-        `http://localhost:5000/api/admin/${action}/${studentId}`,
+        `${API_URL}/api/admin/${action}/${studentId}`,
         {
           method: "PATCH",
           headers: { Authorization: `Bearer ${token}` },
@@ -188,7 +189,7 @@ function AdminDashboard() {
       formData.append("semester", newMaterial.semester);
       formData.append("file", newMaterial.file);
 
-      const response = await fetch("http://localhost:5000/api/courses/upload", {
+      const response = await fetch(`${API_URL}/api/courses/upload`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -242,7 +243,7 @@ function AdminDashboard() {
       setSuccessMessage("");
 
       const response = await fetch(
-        `http://localhost:5000/api/courses/${material.id}`,
+        `${API_URL}/api/courses/${material.id}`,
         {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },

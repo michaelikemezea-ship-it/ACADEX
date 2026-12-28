@@ -1,3 +1,4 @@
+import API_URL from "../config/Api";
 import { useEffect, useState } from "react";
 import {
   BookOpen,
@@ -25,7 +26,7 @@ function Status() {
       }
 
       try {
-        const response = await fetch("http://localhost:5000/api/auth/status", {
+        const response = await fetch(`${API_URL}/api/auth/status`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
