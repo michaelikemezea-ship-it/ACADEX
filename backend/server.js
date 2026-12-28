@@ -12,7 +12,9 @@ const PORT = process.env.PORT || 5000;
 
 // CORS security
 const allowedOrigins = [
+  "https://acadex-unn.vercel.app",
   "https://acadex-3ypsy7hkg-michael-ezea.vercel.app",
+  "http://localhost:5173",
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
@@ -27,6 +29,7 @@ app.use(
     },
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false,
   }),
 );
 
